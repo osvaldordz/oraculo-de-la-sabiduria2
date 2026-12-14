@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: #080b1a;
+    color: #f3efe4;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-oracle {
+    font-family: var(--font-serif);
+  }
+}
+
+/* Mystical cosmic background */
+.oracle-bg {
+  background:
+    radial-gradient(circle at 20% 15%, rgba(114, 78, 178, 0.18) 0%, transparent 45%),
+    radial-gradient(circle at 82% 22%, rgba(212, 168, 83, 0.12) 0%, transparent 40%),
+    radial-gradient(circle at 50% 85%, rgba(56, 114, 148, 0.15) 0%, transparent 50%),
+    linear-gradient(180deg, #070a17 0%, #0d1229 52%, #080b18 100%);
+}
+
+/* 3D Card Flip utilities */
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Shuffle deck animation */
+@keyframes shuffleLeft {
+  0%,
+  100% {
+    transform: translateX(0) rotate(0deg) scale(1);
+  }
+  30% {
+    transform: translateX(-46px) rotate(-11deg) scale(1.03);
+  }
+  60% {
+    transform: translateX(18px) rotate(5deg) scale(0.98);
+  }
+}
+
+@keyframes shuffleRight {
+  0%,
+  100% {
+    transform: translateX(0) rotate(0deg) scale(1);
+  }
+  30% {
+    transform: translateX(46px) rotate(11deg) scale(1.03);
+  }
+  60% {
+    transform: translateX(-18px) rotate(-5deg) scale(0.98);
+  }
+}
+
+@keyframes shuffleCenter {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  45% {
+    transform: translateY(-16px) scale(1.05);
+  }
+}
+
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-shuffle-left {
+  animation: shuffleLeft 0.65s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.animate-shuffle-right {
+  animation: shuffleRight 0.65s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.animate-shuffle-center {
+  animation: shuffleCenter 0.65s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.animate-float-slow {
+  animation: floatSlow 4.5s ease-in-out infinite;
+}
